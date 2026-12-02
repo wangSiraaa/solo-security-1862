@@ -1,0 +1,12 @@
+# 换过前台班之后的板组件登记版本：在同一模拟板上新增一段
+# front_desk_io 保留区（前台班交接时重新登记的板组件）。
+# 板卡源文本指纹因此变化，旧登记下交付的配置不能冒充本登记的样本来源。
+board COURSE_NANO {
+    ram 1024 bytes;
+    reserve vectors        [960, 1024);
+    reserve course_reg     [896, 960);
+    reserve front_desk_io  [800, 896);
+    period 20000 us;
+    deadline high 5000 us;
+    deadline low  5000 us;
+}

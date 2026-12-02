@@ -1,0 +1,90 @@
+{
+  "run_id": "high_main",
+  "config_ref": "config/course.json",
+  "events": [
+    {
+      "at": 50,
+      "level": "high"
+    }
+  ],
+  "mode": "DRILL",
+  "ok": true,
+  "finished_at": 400,
+  "peak_bytes": 48,
+  "capacity_bytes": 128,
+  "violations": [],
+  "records": [
+    {
+      "seq": 0,
+      "level": "high",
+      "arrival": 50,
+      "started": 200,
+      "finished": 400,
+      "latency": 150,
+      "response": 350,
+      "state": "served"
+    }
+  ],
+  "trace": [
+    {
+      "ev": "work",
+      "ctx": "fg",
+      "func": "drill_warm",
+      "t0": 0,
+      "t1": 200,
+      "us": 200
+    },
+    {
+      "ev": "isr_enter",
+      "seq": 0,
+      "level": "high",
+      "t": 200
+    },
+    {
+      "ev": "work",
+      "ctx": "high",
+      "func": "hi_body",
+      "t0": 200,
+      "t1": 340,
+      "us": 140
+    },
+    {
+      "ev": "work",
+      "ctx": "high",
+      "func": "course_hi",
+      "t0": 340,
+      "t1": 400,
+      "us": 60
+    },
+    {
+      "ev": "isr_leave",
+      "seq": 0,
+      "level": "high",
+      "t": 400
+    }
+  ],
+  "replay_digest": "252543e5775fd37fdaaa71edd654c60e05ac6c1e923d2bce48e9e056885c462c",
+  "services": [
+    {
+      "run_id": "high_main",
+      "seq": 0,
+      "level": "high",
+      "arrival": 50,
+      "started": 200,
+      "finished": 400,
+      "state": "served",
+      "completed": true,
+      "duration_us": 200,
+      "continuous_segments": [
+        [
+          200,
+          400
+        ]
+      ],
+      "longest_continuous_us": 200,
+      "interruptions": [],
+      "service_key": "high_main#0",
+      "fact_digest": "106130d2ff1bf043c6a8f4cc1ce1981fe7e2949f39ae70059dc3ba94dbee2b29"
+    }
+  ]
+}

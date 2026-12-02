@@ -1,0 +1,59 @@
+{
+  "schema": "fwstack/config/v1",
+  "program": {
+    "name": "course_sampler",
+    "path": "../../sources/course_sampler.fw",
+    "fingerprint": "a24c77d4985e5f74"
+  },
+  "board": {
+    "name": "COURSE_NANO",
+    "path": "../../sources/course_board_shift2.fwboard",
+    "fingerprint": "d15ee8cb06298ca2"
+  },
+  "stack_model": "shared",
+  "guarantees": {
+    "foreground_peak_bytes": 32,
+    "shared_peak_bytes": 128,
+    "interrupt_peak_bytes": 96,
+    "worst_latency_us": {
+      "high": 100,
+      "low": 400
+    },
+    "worst_response_us": {
+      "high": 300,
+      "low": 1000
+    },
+    "deadline_us": {
+      "high": 5000,
+      "low": 5000
+    },
+    "period_load_us": 1800,
+    "sample_period_us": 20000,
+    "arrivals_per_period": {
+      "high": 2,
+      "low": 2
+    }
+  },
+  "memory_layout": [
+    {
+      "name": "main_stack",
+      "size": 128,
+      "start": 0,
+      "end": 128
+    }
+  ],
+  "open_points": [
+    {
+      "op_id": "region:drill_open@drill_entry:1",
+      "function": "drill_entry",
+      "path": "1",
+      "mask": [
+        "low",
+        "high"
+      ]
+    }
+  ],
+  "modes": {
+    "DRILL": "drill_entry"
+  }
+}

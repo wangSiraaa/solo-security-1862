@@ -1,0 +1,52 @@
+# 采样课程演练专用固件（模拟，不接触任何真实仪器）。
+# 时间单位微秒。低级采样服务 course_lo 的自身工作合计正好 600us：
+#   lo_head 100 + lo_long 450 + lo_tail 50 + course_lo 自身 0 = 600。
+# lo_mid 区间对高级开放：若高级优先服务在其间到达，会真实打断低级服务，
+# 把 600us 的完整连续段切成更短的段（回放可查开始/结束/打断类型/完成）。
+program course_sampler {
+    mode DRILL entry drill_entry;
+
+    irq high handler course_hi arrivals 2 per_period;
+    irq low  handler course_lo arrivals 2 per_period;
+
+    # 演练前台入口：先关全部中断，进入开放区间跑一段 200us 预热，
+    # 使所有事件的派发时刻在回放时间线上可预测。
+    func drill_entry(frame 16 bytes, work 0 us) : mode DRILL {
+        irq off all;
+        region drill_open open low, high {
+            call drill_warm;
+        }
+    }
+
+    func drill_warm(frame 16 bytes, work 200 us) {
+    }
+
+    # ---------- 低级指定类服务：完整无打断时恰好 600us ----------
+    func course_lo(frame 32 bytes, work 0 us) {
+        irq off all;
+        call lo_head;
+        region lo_mid open high {
+            call lo_long;
+        }
+        call lo_tail;
+    }
+
+    func lo_head(frame 16 bytes, work 100 us) {
+    }
+
+    func lo_long(frame 16 bytes, work 450 us) {
+    }
+
+    func lo_tail(frame 16 bytes, work 50 us) {
+    }
+
+    # ---------- 高级优先服务：自身工作合计 200us（60+140） ----------
+    func course_hi(frame 32 bytes, work 60 us) {
+        irq off all;
+        call hi_body;
+        irq on high;
+    }
+
+    func hi_body(frame 16 bytes, work 140 us) {
+    }
+}

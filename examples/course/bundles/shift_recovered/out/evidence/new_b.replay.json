@@ -1,0 +1,98 @@
+{
+  "run_id": "new_b",
+  "config_ref": "config/course_new.json",
+  "events": [
+    {
+      "at": 50,
+      "level": "low"
+    }
+  ],
+  "mode": "DRILL",
+  "ok": true,
+  "finished_at": 800,
+  "peak_bytes": 48,
+  "capacity_bytes": 128,
+  "violations": [],
+  "records": [
+    {
+      "seq": 0,
+      "level": "low",
+      "arrival": 50,
+      "started": 200,
+      "finished": 800,
+      "latency": 150,
+      "response": 750,
+      "state": "served"
+    }
+  ],
+  "trace": [
+    {
+      "ev": "work",
+      "ctx": "fg",
+      "func": "drill_warm",
+      "t0": 0,
+      "t1": 200,
+      "us": 200
+    },
+    {
+      "ev": "isr_enter",
+      "seq": 0,
+      "level": "low",
+      "t": 200
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_head",
+      "t0": 200,
+      "t1": 300,
+      "us": 100
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_long",
+      "t0": 300,
+      "t1": 750,
+      "us": 450
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_tail",
+      "t0": 750,
+      "t1": 800,
+      "us": 50
+    },
+    {
+      "ev": "isr_leave",
+      "seq": 0,
+      "level": "low",
+      "t": 800
+    }
+  ],
+  "replay_digest": "fbd94903a7fa1e30ae9c99c9ac4f36ca3535ef3aff98fff47ba0ab32b43c68d6",
+  "services": [
+    {
+      "run_id": "new_b",
+      "seq": 0,
+      "level": "low",
+      "arrival": 50,
+      "started": 200,
+      "finished": 800,
+      "state": "served",
+      "completed": true,
+      "duration_us": 600,
+      "continuous_segments": [
+        [
+          200,
+          800
+        ]
+      ],
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "service_key": "new_b#0",
+      "fact_digest": "988f17ab8e40bf907b5bf520c226819c7f73f27028440f6c6aa123c399420adf"
+    }
+  ]
+}

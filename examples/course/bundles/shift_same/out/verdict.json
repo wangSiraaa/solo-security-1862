@@ -1,0 +1,40 @@
+{
+  "schema": "fwstack/drill-verdict/v1",
+  "verdict": "UNSEALED",
+  "unsealed": true,
+  "course_id": "SAMPLING-DRILL-01",
+  "segment_id": "SHIFT-20261201-B（新前台班）",
+  "registration_id": "REG-f33890e9aa09ad40",
+  "generated_at": "2026-12-01T22:18:46+00:00",
+  "reason_codes": [],
+  "finding_codes": [],
+  "category_results": {
+    "low": {
+      "category": "low",
+      "required_level": "low",
+      "need": 2,
+      "min_continuous_us": 600,
+      "window": {
+        "start_us": 0,
+        "end_us": 1500
+      },
+      "legal_independent_samples": 2,
+      "candidate_samples": 2,
+      "selected_sample_ids": [
+        "SAM-fac65acedf75",
+        "SAM-878c091da078"
+      ],
+      "selected_service_keys": [
+        "old_a#0",
+        "old_b#0"
+      ],
+      "shortfall": 0,
+      "rejected": []
+    }
+  },
+  "blockers": [],
+  "findings": [],
+  "duplicate_groups": [],
+  "reservation_audit": [],
+  "statement": "全部样本由 fwstack 离线解释器按交付配置重新回放核验；板未接触任何真实仪器。"
+}

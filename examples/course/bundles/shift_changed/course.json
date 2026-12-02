@@ -1,0 +1,112 @@
+{
+  "title": "换前台班·板登记被更换：旧两张样本不能解封本次演练",
+  "segment_id": "SHIFT-20261201-B（板组件重新登记）",
+  "registration": {
+    "course_id": "SAMPLING-DRILL-01",
+    "segment_id": "SHIFT-20261201-B（本次带班段）",
+    "provided_by": "授课方·值班教师（给出带班段任务与板组件登记）",
+    "task_id": "low-service-basic",
+    "task_name": "低级采样完整服务认签（含front_desk_io登记）",
+    "board_name": "COURSE_NANO",
+    "board_components": [
+      "sim_mcu",
+      "sim_adc",
+      "sim_timer",
+      "front_desk_io"
+    ],
+    "config": "config/course_new.json",
+    "mode": "DRILL"
+  },
+  "requirements": {
+    "signed_by": "实验长·林岚",
+    "signed_at": "2026-12-01T08:30:00+08:00",
+    "signing_note": "新登记要求；先验演示被现场更换，不得沿用旧样本",
+    "window": {
+      "start_us": 0,
+      "end_us": 1500
+    },
+    "categories": [
+      {
+        "category": "low",
+        "need": 2,
+        "level": "low",
+        "min_continuous_us": 600,
+        "require_uninterrupted": true,
+        "forbid_interrupt_by": [
+          "high"
+        ],
+        "note": "两份低级样本：各有一段不少于600us且其间未被打断的完整低级服务"
+      }
+    ],
+    "used_sample_registry": [],
+    "signature": "SIG-8f5b5f760d5963b842af"
+  },
+  "runs": [
+    {
+      "run_id": "old_a",
+      "config": "config/course_old.json",
+      "events": "../../events/one_low.json",
+      "mode": "DRILL",
+      "authorization": "initial",
+      "registration": {
+        "course_id": "SAMPLING-DRILL-01",
+        "segment_id": "SHIFT-20261201-A（旧前台班，已验证）",
+        "provided_by": "授课方·值班教师（给出带班段任务与板组件登记）",
+        "task_id": "low-service-basic",
+        "task_name": "低级采样完整服务认签",
+        "board_name": "COURSE_NANO",
+        "board_components": [
+          "sim_mcu",
+          "sim_adc",
+          "sim_timer"
+        ],
+        "config": "config/course_old.json",
+        "mode": "DRILL"
+      }
+    },
+    {
+      "run_id": "old_b",
+      "config": "config/course_old.json",
+      "events": "../../events/one_low.json",
+      "mode": "DRILL",
+      "authorization": "initial",
+      "registration": {
+        "course_id": "SAMPLING-DRILL-01",
+        "segment_id": "SHIFT-20261201-A（旧前台班，已验证）",
+        "provided_by": "授课方·值班教师（给出带班段任务与板组件登记）",
+        "task_id": "low-service-basic",
+        "task_name": "低级采样完整服务认签",
+        "board_name": "COURSE_NANO",
+        "board_components": [
+          "sim_mcu",
+          "sim_adc",
+          "sim_timer"
+        ],
+        "config": "config/course_old.json",
+        "mode": "DRILL"
+      }
+    }
+  ],
+  "slips": [
+    {
+      "slip_id": "OLD-SLIP-1",
+      "category": "low",
+      "run_id": "old_a",
+      "service": {
+        "seq": 0
+      },
+      "verified_by": "旧前台班已验证"
+    },
+    {
+      "slip_id": "OLD-SLIP-2",
+      "category": "low",
+      "run_id": "old_b",
+      "service": {
+        "seq": 0
+      },
+      "verified_by": "旧前台班已验证"
+    }
+  ],
+  "schema": "fwstack/drill-course/v1",
+  "course_id": "SAMPLING-DRILL-01"
+}

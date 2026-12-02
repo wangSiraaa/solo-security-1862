@@ -1,0 +1,175 @@
+{
+  "run_id": "res_broken",
+  "config_ref": "config/course.json",
+  "events": [
+    {
+      "at": 50,
+      "level": "low"
+    },
+    {
+      "at": 300,
+      "level": "high"
+    }
+  ],
+  "mode": "DRILL",
+  "ok": true,
+  "finished_at": 1000,
+  "peak_bytes": 80,
+  "capacity_bytes": 128,
+  "violations": [],
+  "records": [
+    {
+      "seq": 0,
+      "level": "low",
+      "arrival": 50,
+      "started": 200,
+      "finished": 1000,
+      "latency": 150,
+      "response": 950,
+      "state": "served"
+    },
+    {
+      "seq": 1,
+      "level": "high",
+      "arrival": 300,
+      "started": 300,
+      "finished": 500,
+      "latency": 0,
+      "response": 200,
+      "state": "served"
+    }
+  ],
+  "trace": [
+    {
+      "ev": "work",
+      "ctx": "fg",
+      "func": "drill_warm",
+      "t0": 0,
+      "t1": 200,
+      "us": 200
+    },
+    {
+      "ev": "isr_enter",
+      "seq": 0,
+      "level": "low",
+      "t": 200
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_head",
+      "t0": 200,
+      "t1": 300,
+      "us": 100
+    },
+    {
+      "ev": "isr_enter",
+      "seq": 1,
+      "level": "high",
+      "t": 300
+    },
+    {
+      "ev": "work",
+      "ctx": "high",
+      "func": "hi_body",
+      "t0": 300,
+      "t1": 440,
+      "us": 140
+    },
+    {
+      "ev": "work",
+      "ctx": "high",
+      "func": "course_hi",
+      "t0": 440,
+      "t1": 500,
+      "us": 60
+    },
+    {
+      "ev": "isr_leave",
+      "seq": 1,
+      "level": "high",
+      "t": 500
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_long",
+      "t0": 500,
+      "t1": 950,
+      "us": 450
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_tail",
+      "t0": 950,
+      "t1": 1000,
+      "us": 50
+    },
+    {
+      "ev": "isr_leave",
+      "seq": 0,
+      "level": "low",
+      "t": 1000
+    }
+  ],
+  "replay_digest": "3822274c67301698fb7236f59190d9f83e6a82cd6980df3847ed39eecaab3ee3",
+  "services": [
+    {
+      "run_id": "res_broken",
+      "seq": 0,
+      "level": "low",
+      "arrival": 50,
+      "started": 200,
+      "finished": 1000,
+      "state": "served",
+      "completed": true,
+      "duration_us": 800,
+      "continuous_segments": [
+        [
+          200,
+          300
+        ],
+        [
+          500,
+          1000
+        ]
+      ],
+      "longest_continuous_us": 500,
+      "interruptions": [
+        {
+          "level": "high",
+          "seq": 1,
+          "arrival": 300,
+          "started": 300,
+          "finished": 500,
+          "duration_us": 200,
+          "kind": "higher_priority"
+        }
+      ],
+      "service_key": "res_broken#0",
+      "fact_digest": "e9f1180d5e42377cdab7c62d102963d28eac6be89b5b846abe53e5426c22a1d1"
+    },
+    {
+      "run_id": "res_broken",
+      "seq": 1,
+      "level": "high",
+      "arrival": 300,
+      "started": 300,
+      "finished": 500,
+      "state": "served",
+      "completed": true,
+      "duration_us": 200,
+      "continuous_segments": [
+        [
+          300,
+          500
+        ]
+      ],
+      "longest_continuous_us": 200,
+      "interruptions": [],
+      "service_key": "res_broken#1",
+      "fact_digest": "f1dcbfd512d3e39f9743e9cb11cb77903a8fca34de7357909ad9c44a9e557d84"
+    }
+  ]
+}

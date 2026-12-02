@@ -59,6 +59,7 @@ class ReplayResult:
     finished_at: int
     records: list[EventRecord]
     violations: list[str] = field(default_factory=list)
+    trace: list[dict] = field(default_factory=list)   # 进入/离开中断与每次计时推进的审计轨迹
 
 
 def _load_sources(cfg: dict, base_dir: str):
@@ -90,6 +91,7 @@ class _VM:
         self.peak = 0
         self.overflow = False
         self.capacity = sum(r["size"] for r in cfg["memory_layout"])
+        self.trace: list[dict] = []
 
     # -- 栈记账 --------------------------------------------------------------
     def _depth(self) -> int:
@@ -151,6 +153,7 @@ class _VM:
         rec.latency = self.t - ev.at
         self.ctx = level
         self._active_events.append(ev.seq)
+        self.trace.append({"ev": "isr_enter", "seq": ev.seq, "level": level, "t": self.t})
         fn = self.prog.functions[self.prog.isrs[level].handler]
         self._push_frame(fn)                       # 处理函数从全关状态起步
 
@@ -160,6 +163,7 @@ class _VM:
         rec.finished = self.t
         rec.response = self.t - rec.arrival
         rec.state = "served"
+        self.trace.append({"ev": "isr_leave", "seq": seq, "level": level, "t": self.t})
         # 处理函数帧已在 _run 退出时弹出；防御式清空残留
         self.stacks[level].clear()
         self.ctx = LOW if self.stacks[LOW] else "fg"
@@ -186,7 +190,11 @@ class _VM:
             frame.pc += 1
             kind = st[0]
             if kind == "work":
+                t0 = self.t
                 self.t += st[1]
+                self.trace.append({"ev": "work", "ctx": self.ctx,
+                                   "func": frame.func.name,
+                                   "t0": t0, "t1": self.t, "us": st[1]})
                 self._inject()                      # 时间推进后新事件可能已到达
             elif kind == "call":
                 callee = self.prog.functions[st[1]]
@@ -269,6 +277,7 @@ class _VM:
             finished_at=self.t,
             records=sorted(self.records.values(), key=lambda r: r.seq),
             violations=violations,
+            trace=list(self.trace),
         )
 
     def _violations(self) -> list[str]:

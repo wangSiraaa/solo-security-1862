@@ -40,13 +40,15 @@
 ## 目录
 
 ```
-fwstack/            库代码（model/parser/analyzer/deliver/interpreter/cli）
+fwstack/            库代码（model/parser/analyzer/deliver/interpreter/cli/drill）
 examples/
   programs/         三份固件描述：基线 / 仅移动开放点的推迟版 / 宽区间版
   boards/           板卡描述：NANO、NANO_P（外设预留）、NANO_F（纯碎片）、MID（紧响应）
   events_baseline.json  短事件列
   demo.py           三幕端到端演示
-tests/              17 个单元测试
+  drill_demo.py     采样课程封卷/解封一条链演示（58 项断言）
+  course/           课程演练夹具：固件/板卡/事件/12 个课程 bundle 与说明
+tests/              37 个单元测试（含 tests/test_drill.py 20 项封卷核验）
 ```
 
 ## 快速上手
@@ -72,6 +74,57 @@ python3 examples/demo.py
 # 测试
 python3 -m unittest discover -s tests
 ```
+
+## 采样课程演练：封卷 / 解封核验链（`fwstack.drill`）
+
+在回放引擎之上，工具还提供一套**课程演练签认链**，让演练封卷里的每张样本
+签条都能查实“来自哪次模拟服务的哪一次真实开始”。全程离线回放取证，
+**板未接触任何真实仪器**。详见 [`examples/course/README.md`](examples/course/README.md)。
+
+核心规则：
+
+- **回放为唯一事实来源**：签条引用的交付配置 + 事件列会被重新回放，真实
+  核实服务的开始/结束/完成，以及被哪一类更高优先级服务打断、最长未打断
+  连续段（微秒）；不采信导入的声称记录，源指纹变动即拒。
+- **同一登记才签认**：授课方给出的带班段任务 + 板组件登记绑定程序/板卡
+  指纹、模式、栈接法，算出 `REG-…` 登记号。换前台班（换人/换段号）不改
+  登记；任务或板组件登记被现场更换后，旧样本即使回放真实也不能为新段
+  签认，须在新登记下重新真实跑。
+- **独立性按“一次真实服务开始”计数**：一份长服务拆出的多个回执、或同一
+  服务被重复导入成多张签条，合并为一个来源样本；两次分别开始（哪怕载荷
+  相同）分别计。
+- **实验长单独签署实际要求**：每个指定类需要几份独立样本、最短连续无打断
+  拍数、开始/结束检查窗口，支持带签名的现场加类修正案；课前不可挪用的
+  预留拍按回放核对、不得转类（被高优先事项占用即失败，在岗样本仍须另核），
+  也支持回放后选样；断续/不足只能凭授权延期或补真实跑。
+- **兑现才发教学包与发包回单**：回单内嵌同一证明的样本登记与证据摘要，
+  `verify-receipt` 可从回单重新回放、逐笔复算；篡改会被发现。
+
+一条命令核验任务书点名的全部情形（标准课解封；打断反例、窗口尾端反例、
+长服务重复导入反例均阻断；预留被高优先占用课、现场加类课、换班登记
+两分支；回单防篡改；CLI 冒烟）：
+
+```bash
+python3 examples/drill_demo.py        # 58/58 断言通过，退出码 0
+```
+
+单独跑某个课程 bundle（12 个场景在 `examples/course/bundles/`）：
+
+```bash
+python3 -m fwstack.drill run examples/course/bundles/standard
+# 退出码 0=解封（生成 out/sealed_roll.json、verdict.json、receipt.json、
+# teaching_package.json、evidence/*.replay.json）；2=核验不通过（只留封卷）
+
+python3 -m fwstack.drill verify-receipt \
+    examples/course/bundles/standard/out/receipt.json
+# 也可经主 CLI：python3 -m fwstack.cli drill run <bundle>
+```
+
+标准课的量化口径与任务书完全一致：两份 `low` 独立样本，各有一段恰好
+600us、期间无打断的完整服务（两次开始 `[200,800]`、`[800,1400]`），
+服务卷同在获准窗口 `[0,1500]`；把第二笔换成被 high `[900,1100]` 断开的
+低级服务（最长连续段仅 500us）则只剩一份合法；窗口尾端改到 1300（早于
+第二笔完成 1400）也阻断；同一 600us 长服务重复导入为两张签条会被去重。
 
 ## 三幕演示对应关系
 

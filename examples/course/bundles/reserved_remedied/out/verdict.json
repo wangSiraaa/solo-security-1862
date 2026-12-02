@@ -1,0 +1,115 @@
+{
+  "schema": "fwstack/drill-verdict/v1",
+  "verdict": "UNSEALED",
+  "unsealed": true,
+  "course_id": "SAMPLING-DRILL-01",
+  "segment_id": "SHIFT-20261201-B（补实跑补救）",
+  "registration_id": "REG-f33890e9aa09ad40",
+  "generated_at": "2026-12-01T22:18:46+00:00",
+  "reason_codes": [],
+  "finding_codes": [
+    "RESERVED_BEAT_LOST"
+  ],
+  "category_results": {
+    "low": {
+      "category": "low",
+      "required_level": "low",
+      "need": 2,
+      "min_continuous_us": 600,
+      "window": {
+        "start_us": 0,
+        "end_us": 1500
+      },
+      "legal_independent_samples": 2,
+      "candidate_samples": 3,
+      "selected_sample_ids": [
+        "SAM-44149fa7b6e1",
+        "SAM-3b4dcd18368c"
+      ],
+      "selected_service_keys": [
+        "res_clean#0",
+        "supp_clean#0"
+      ],
+      "shortfall": 0,
+      "rejected": [
+        {
+          "sample_id": "SAM-22c8b46c8cba",
+          "service_key": "res_broken#0",
+          "slip_ids": [
+            "SLIP-R2"
+          ],
+          "reasons": [
+            "CONTINUOUS_SEGMENT_TOO_SHORT:longest=500us<required=600us",
+            "SERVICE_INTERRUPTED:by=high"
+          ]
+        }
+      ]
+    }
+  },
+  "blockers": [],
+  "findings": [
+    {
+      "code": "RESERVED_BEAT_LOST",
+      "category": "low",
+      "detail": "预留拍 RES-LOW-2（类 low）回放核对未兑现：CONTINUOUS_SEGMENT_TOO_SHORT:longest=500us<required=600us；SERVICE_INTERRUPTED:by=high；该拍不计数、不转类",
+      "reservation_id": "RES-LOW-2"
+    }
+  ],
+  "duplicate_groups": [],
+  "reservation_audit": [
+    {
+      "reservation_id": "RES-LOW-1",
+      "category": "low",
+      "non_transferable": true,
+      "run_id": "res_clean",
+      "planned_window": [
+        0,
+        900
+      ],
+      "service_key": "res_clean#0",
+      "fulfilled": true,
+      "sample_id": "SAM-44149fa7b6e1",
+      "reasons": [],
+      "note": "",
+      "checks": {
+        "replay_executed": true,
+        "service_completed": true,
+        "registration_match": true,
+        "level_match": true,
+        "window_in_range": true,
+        "continuous_segment": true,
+        "uninterrupted": true,
+        "legal": true
+      }
+    },
+    {
+      "reservation_id": "RES-LOW-2",
+      "category": "low",
+      "non_transferable": true,
+      "run_id": "res_broken",
+      "planned_window": [
+        200,
+        1200
+      ],
+      "service_key": "res_broken#0",
+      "fulfilled": false,
+      "sample_id": "SAM-22c8b46c8cba",
+      "reasons": [
+        "CONTINUOUS_SEGMENT_TOO_SHORT:longest=500us<required=600us",
+        "SERVICE_INTERRUPTED:by=high"
+      ],
+      "note": "",
+      "checks": {
+        "replay_executed": true,
+        "service_completed": true,
+        "registration_match": true,
+        "level_match": true,
+        "window_in_range": true,
+        "continuous_segment": false,
+        "uninterrupted": false,
+        "legal": false
+      }
+    }
+  ],
+  "statement": "全部样本由 fwstack 离线解释器按交付配置重新回放核验；板未接触任何真实仪器。"
+}

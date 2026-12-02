@@ -1,0 +1,86 @@
+{
+  "schema": "fwstack/drill-verdict/v1",
+  "verdict": "REQUIREMENTS_NOT_FULFILLED",
+  "unsealed": false,
+  "course_id": "SAMPLING-DRILL-01",
+  "segment_id": "SHIFT-20261201-B（板组件重新登记）",
+  "registration_id": "REG-8fe33fc9960133ca",
+  "generated_at": "2026-12-01T22:18:46+00:00",
+  "reason_codes": [
+    "REQUIREMENTS_NOT_FULFILLED"
+  ],
+  "finding_codes": [],
+  "category_results": {
+    "low": {
+      "category": "low",
+      "required_level": "low",
+      "need": 2,
+      "min_continuous_us": 600,
+      "window": {
+        "start_us": 0,
+        "end_us": 1500
+      },
+      "legal_independent_samples": 0,
+      "candidate_samples": 2,
+      "selected_sample_ids": [],
+      "selected_service_keys": [],
+      "shortfall": 2,
+      "rejected": [
+        {
+          "sample_id": "SAM-fac65acedf75",
+          "service_key": "old_a#0",
+          "slip_ids": [
+            "OLD-SLIP-1"
+          ],
+          "reasons": [
+            "REGISTRATION_MISMATCH:sample=REG-f33890e9aa09ad40!=course=REG-8fe33fc9960133ca"
+          ]
+        },
+        {
+          "sample_id": "SAM-878c091da078",
+          "service_key": "old_b#0",
+          "slip_ids": [
+            "OLD-SLIP-2"
+          ],
+          "reasons": [
+            "REGISTRATION_MISMATCH:sample=REG-f33890e9aa09ad40!=course=REG-8fe33fc9960133ca"
+          ]
+        }
+      ]
+    }
+  },
+  "blockers": [
+    {
+      "code": "REQUIREMENTS_NOT_FULFILLED",
+      "category": "low",
+      "detail": "指定类 'low' 需 2 份独立合法样本，回放核验后仅 0 份",
+      "shortfall": 2,
+      "rejected": [
+        {
+          "sample_id": "SAM-fac65acedf75",
+          "service_key": "old_a#0",
+          "slip_ids": [
+            "OLD-SLIP-1"
+          ],
+          "reasons": [
+            "REGISTRATION_MISMATCH:sample=REG-f33890e9aa09ad40!=course=REG-8fe33fc9960133ca"
+          ]
+        },
+        {
+          "sample_id": "SAM-878c091da078",
+          "service_key": "old_b#0",
+          "slip_ids": [
+            "OLD-SLIP-2"
+          ],
+          "reasons": [
+            "REGISTRATION_MISMATCH:sample=REG-f33890e9aa09ad40!=course=REG-8fe33fc9960133ca"
+          ]
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "duplicate_groups": [],
+  "reservation_audit": [],
+  "statement": "全部样本由 fwstack 离线解释器按交付配置重新回放核验；板未接触任何真实仪器。"
+}

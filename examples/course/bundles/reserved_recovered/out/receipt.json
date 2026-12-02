@@ -1,0 +1,144 @@
+{
+  "schema": "fwstack/drill-receipt/v1",
+  "receipt_id": "RCPT-94f4bfd21243c427",
+  "package_id": "PKG-SAMPLING-DRILL-01-4cf8bbf5",
+  "issued_at": "2026-12-01T22:18:46+00:00",
+  "course_id": "SAMPLING-DRILL-01",
+  "title": "预留被占用后，在岗指定样本经回放另核合格",
+  "segment_id": "SHIFT-20261201-B（预留占用·在岗补核）",
+  "registration_id": "REG-f33890e9aa09ad40",
+  "seal_id": "SEAL-4cf8bbf57d5c7215",
+  "seal_digest": "05fff43d55201f31fc1f9284ed3cadf9edefccd73c5c809c15df4cd4000d6455",
+  "requirement_digest": "c907e52e16e36286",
+  "verdict": "unsealed",
+  "fulfillment": {
+    "low": {
+      "need": 2,
+      "legal_independent_samples": 2,
+      "selected_service_keys": [
+        "on_duty_clean#0",
+        "res_clean#0"
+      ],
+      "selected_sample_ids": [
+        "SAM-05e611253f81",
+        "SAM-44149fa7b6e1"
+      ]
+    }
+  },
+  "used_sample_registry": [
+    {
+      "registry_seq": 1,
+      "sample_id": "SAM-05e611253f81",
+      "category": "low",
+      "reservation_id": null,
+      "source_service_key": "on_duty_clean#0",
+      "run_id": "on_duty_clean",
+      "seq": 0,
+      "slip_ids": [
+        "SLIP-OD"
+      ],
+      "receipt_ids": [],
+      "registration_id": "REG-f33890e9aa09ad40",
+      "level": "low",
+      "arrival_us": 50,
+      "started_us": 200,
+      "finished_us": 800,
+      "duration_us": 600,
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "fact_digest": "0abcf21d08dfa1ccb034096be9cf8faa0bbb9378a771b1096ece4ba4ed47b04b"
+    },
+    {
+      "registry_seq": 2,
+      "sample_id": "SAM-44149fa7b6e1",
+      "category": "low",
+      "reservation_id": "RES-LOW-1",
+      "source_service_key": "res_clean#0",
+      "run_id": "res_clean",
+      "seq": 0,
+      "slip_ids": [
+        "SLIP-R1"
+      ],
+      "receipt_ids": [],
+      "registration_id": "REG-f33890e9aa09ad40",
+      "level": "low",
+      "arrival_us": 50,
+      "started_us": 200,
+      "finished_us": 800,
+      "duration_us": 600,
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "fact_digest": "cf639c01fda0bead59a451115838a54536a2634538a37b050b7918a82feced88"
+    }
+  ],
+  "proof": {
+    "digest_algorithm": "sha256",
+    "sealed_roll_file": "sealed_roll.json",
+    "sealed_roll_digest": "05fff43d55201f31fc1f9284ed3cadf9edefccd73c5c809c15df4cd4000d6455",
+    "bundle_manifest": "../course.json",
+    "evidence": [
+      {
+        "run_id": "on_duty_clean",
+        "evidence_file": "evidence/on_duty_clean.replay.json",
+        "evidence_digest": "bf2b3c4e55e9f93ccae359db209588b67d19854e4af52068243a81678cf55f6b",
+        "config": "config/course.json",
+        "events": "../../events/one_low.json"
+      },
+      {
+        "run_id": "res_broken",
+        "evidence_file": "evidence/res_broken.replay.json",
+        "evidence_digest": "3822274c67301698fb7236f59190d9f83e6a82cd6980df3847ed39eecaab3ee3",
+        "config": "config/course.json",
+        "events": "../../events/broken_one.json"
+      },
+      {
+        "run_id": "res_clean",
+        "evidence_file": "evidence/res_clean.replay.json",
+        "evidence_digest": "9001fff037a20c10035dd8e03290bead27e65da304ba4bd9089ec41b09aae2b5",
+        "config": "config/course.json",
+        "events": "../../events/one_low.json"
+      }
+    ],
+    "recheck": "python3 -m fwstack.drill verify-receipt receipt.json"
+  },
+  "package_files": [
+    {
+      "path": "../course.json",
+      "sha256": "a0f3fe8d12c5e3fb00b18061ed16a6760b16d453637662ecabaca7366e7ea010"
+    },
+    {
+      "path": "sealed_roll.json",
+      "sha256": "a8dcb007453df3202aa06eeb89712561c53c83202ef2e8e751842e812151c8dd"
+    },
+    {
+      "path": "verdict.json",
+      "sha256": "1d2fbe0a81baee71f8fda439bbc384d2f043fe007725a337b326fc15a32240e3"
+    },
+    {
+      "path": "evidence/res_clean.replay.json",
+      "sha256": "b9c9519e5c5c607f55dd44ca823d9ce772daf1b05f4fb7cedec502cb01055a4b"
+    },
+    {
+      "path": "evidence/res_broken.replay.json",
+      "sha256": "f4da290151cfb679eda49467788786ceccd9218ef98952c2587d2cde16a4e8f1"
+    },
+    {
+      "path": "evidence/on_duty_clean.replay.json",
+      "sha256": "0ba0bae724a57fc4da971e4145bad6d42a331d7422f83121f87e9d4c1250a33c"
+    },
+    {
+      "path": "../config/course.json",
+      "sha256": "1d992e80e93311a8f7484a2199d829e2f716cd7abfc2e1902e9261b03f6ba4bb"
+    },
+    {
+      "path": "../../../events/one_low.json",
+      "sha256": "e4b806f116ed325ae5e6fcb95edd2276a03de9851cfcd4b322f5c2d93184cad3"
+    },
+    {
+      "path": "../../../events/broken_one.json",
+      "sha256": "0f0b2ccc3b3710b987728d4ca4d0ba2903b3c90a8110a0e177171d1fe292cf0d"
+    }
+  ],
+  "statement": "本回单证明的全部样本均由离线回放按交付配置复现；板未接触任何真实仪器；相同证明可由 verify-receipt 从本回单重算查到。",
+  "receipt_digest": "8de8cec8a1171cb7ce5da0e071b6adfb7d26baad8edc8da8f085acb920c02cc7"
+}

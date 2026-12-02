@@ -1,0 +1,909 @@
+{
+  "schema": "fwstack/drill-seal/v1",
+  "seal_id": "SEAL-4cf8bbf57d5c7215",
+  "sealed_at": "2026-12-01T22:18:46+00:00",
+  "course": {
+    "course_id": "SAMPLING-DRILL-01",
+    "title": "预留被占用后，在岗指定样本经回放另核合格",
+    "segment_id": "SHIFT-20261201-B（预留占用·在岗补核）"
+  },
+  "registration": {
+    "course_id": "SAMPLING-DRILL-01",
+    "segment_id": "SHIFT-20261201-B（本次带班段）",
+    "provided_by": "授课方·值班教师（给出带班段任务与板组件登记）",
+    "task_id": "low-service-basic",
+    "task_name": "低级采样完整服务认签",
+    "board_name": "COURSE_NANO",
+    "board_components": [
+      "sim_mcu",
+      "sim_adc",
+      "sim_timer"
+    ],
+    "mode": "DRILL",
+    "stack_model": "shared",
+    "program_fingerprint": "a24c77d4985e5f74",
+    "board_fingerprint": "00f3a9f52230cabb",
+    "config_path": "config/course.json",
+    "registration_id": "REG-f33890e9aa09ad40"
+  },
+  "requirements_effective": {
+    "signed_by": "实验长·林岚",
+    "signed_at": "2026-12-01T08:30:00+08:00",
+    "signing_note": "本轮实际解封要求",
+    "window": {
+      "start_us": 0,
+      "end_us": 1500
+    },
+    "categories": [
+      {
+        "category": "low",
+        "need": 2,
+        "level": "low",
+        "min_continuous_us": 600,
+        "require_uninterrupted": true,
+        "forbid_interrupt_by": [
+          "high"
+        ],
+        "window": {
+          "start_us": 0,
+          "end_us": 1500
+        },
+        "note": "两份低级样本：各有一段不少于600us且其间未被打断的完整低级服务"
+      }
+    ],
+    "used_sample_registry": []
+  },
+  "requirement_digest": "c907e52e16e36286",
+  "requirement_chain": [],
+  "integrity_problems": [],
+  "runs": [
+    {
+      "run_id": "on_duty_clean",
+      "config_ref": "config/course.json",
+      "events": [
+        {
+          "at": 50,
+          "level": "low"
+        }
+      ],
+      "mode": "DRILL",
+      "ok": true,
+      "finished_at": 800,
+      "peak_bytes": 48,
+      "capacity_bytes": 128,
+      "violations": [],
+      "records": [
+        {
+          "seq": 0,
+          "level": "low",
+          "arrival": 50,
+          "started": 200,
+          "finished": 800,
+          "latency": 150,
+          "response": 750,
+          "state": "served"
+        }
+      ],
+      "trace": [
+        {
+          "ev": "work",
+          "ctx": "fg",
+          "func": "drill_warm",
+          "t0": 0,
+          "t1": 200,
+          "us": 200
+        },
+        {
+          "ev": "isr_enter",
+          "seq": 0,
+          "level": "low",
+          "t": 200
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_head",
+          "t0": 200,
+          "t1": 300,
+          "us": 100
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_long",
+          "t0": 300,
+          "t1": 750,
+          "us": 450
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_tail",
+          "t0": 750,
+          "t1": 800,
+          "us": 50
+        },
+        {
+          "ev": "isr_leave",
+          "seq": 0,
+          "level": "low",
+          "t": 800
+        }
+      ],
+      "replay_digest": "bf2b3c4e55e9f93ccae359db209588b67d19854e4af52068243a81678cf55f6b",
+      "services": [
+        {
+          "run_id": "on_duty_clean",
+          "seq": 0,
+          "level": "low",
+          "arrival": 50,
+          "started": 200,
+          "finished": 800,
+          "state": "served",
+          "completed": true,
+          "duration_us": 600,
+          "continuous_segments": [
+            [
+              200,
+              800
+            ]
+          ],
+          "longest_continuous_us": 600,
+          "interruptions": [],
+          "service_key": "on_duty_clean#0",
+          "fact_digest": "0abcf21d08dfa1ccb034096be9cf8faa0bbb9378a771b1096ece4ba4ed47b04b"
+        }
+      ]
+    },
+    {
+      "run_id": "res_broken",
+      "config_ref": "config/course.json",
+      "events": [
+        {
+          "at": 50,
+          "level": "low"
+        },
+        {
+          "at": 300,
+          "level": "high"
+        }
+      ],
+      "mode": "DRILL",
+      "ok": true,
+      "finished_at": 1000,
+      "peak_bytes": 80,
+      "capacity_bytes": 128,
+      "violations": [],
+      "records": [
+        {
+          "seq": 0,
+          "level": "low",
+          "arrival": 50,
+          "started": 200,
+          "finished": 1000,
+          "latency": 150,
+          "response": 950,
+          "state": "served"
+        },
+        {
+          "seq": 1,
+          "level": "high",
+          "arrival": 300,
+          "started": 300,
+          "finished": 500,
+          "latency": 0,
+          "response": 200,
+          "state": "served"
+        }
+      ],
+      "trace": [
+        {
+          "ev": "work",
+          "ctx": "fg",
+          "func": "drill_warm",
+          "t0": 0,
+          "t1": 200,
+          "us": 200
+        },
+        {
+          "ev": "isr_enter",
+          "seq": 0,
+          "level": "low",
+          "t": 200
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_head",
+          "t0": 200,
+          "t1": 300,
+          "us": 100
+        },
+        {
+          "ev": "isr_enter",
+          "seq": 1,
+          "level": "high",
+          "t": 300
+        },
+        {
+          "ev": "work",
+          "ctx": "high",
+          "func": "hi_body",
+          "t0": 300,
+          "t1": 440,
+          "us": 140
+        },
+        {
+          "ev": "work",
+          "ctx": "high",
+          "func": "course_hi",
+          "t0": 440,
+          "t1": 500,
+          "us": 60
+        },
+        {
+          "ev": "isr_leave",
+          "seq": 1,
+          "level": "high",
+          "t": 500
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_long",
+          "t0": 500,
+          "t1": 950,
+          "us": 450
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_tail",
+          "t0": 950,
+          "t1": 1000,
+          "us": 50
+        },
+        {
+          "ev": "isr_leave",
+          "seq": 0,
+          "level": "low",
+          "t": 1000
+        }
+      ],
+      "replay_digest": "3822274c67301698fb7236f59190d9f83e6a82cd6980df3847ed39eecaab3ee3",
+      "services": [
+        {
+          "run_id": "res_broken",
+          "seq": 0,
+          "level": "low",
+          "arrival": 50,
+          "started": 200,
+          "finished": 1000,
+          "state": "served",
+          "completed": true,
+          "duration_us": 800,
+          "continuous_segments": [
+            [
+              200,
+              300
+            ],
+            [
+              500,
+              1000
+            ]
+          ],
+          "longest_continuous_us": 500,
+          "interruptions": [
+            {
+              "level": "high",
+              "seq": 1,
+              "arrival": 300,
+              "started": 300,
+              "finished": 500,
+              "duration_us": 200,
+              "kind": "higher_priority"
+            }
+          ],
+          "service_key": "res_broken#0",
+          "fact_digest": "e9f1180d5e42377cdab7c62d102963d28eac6be89b5b846abe53e5426c22a1d1"
+        },
+        {
+          "run_id": "res_broken",
+          "seq": 1,
+          "level": "high",
+          "arrival": 300,
+          "started": 300,
+          "finished": 500,
+          "state": "served",
+          "completed": true,
+          "duration_us": 200,
+          "continuous_segments": [
+            [
+              300,
+              500
+            ]
+          ],
+          "longest_continuous_us": 200,
+          "interruptions": [],
+          "service_key": "res_broken#1",
+          "fact_digest": "f1dcbfd512d3e39f9743e9cb11cb77903a8fca34de7357909ad9c44a9e557d84"
+        }
+      ]
+    },
+    {
+      "run_id": "res_clean",
+      "config_ref": "config/course.json",
+      "events": [
+        {
+          "at": 50,
+          "level": "low"
+        }
+      ],
+      "mode": "DRILL",
+      "ok": true,
+      "finished_at": 800,
+      "peak_bytes": 48,
+      "capacity_bytes": 128,
+      "violations": [],
+      "records": [
+        {
+          "seq": 0,
+          "level": "low",
+          "arrival": 50,
+          "started": 200,
+          "finished": 800,
+          "latency": 150,
+          "response": 750,
+          "state": "served"
+        }
+      ],
+      "trace": [
+        {
+          "ev": "work",
+          "ctx": "fg",
+          "func": "drill_warm",
+          "t0": 0,
+          "t1": 200,
+          "us": 200
+        },
+        {
+          "ev": "isr_enter",
+          "seq": 0,
+          "level": "low",
+          "t": 200
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_head",
+          "t0": 200,
+          "t1": 300,
+          "us": 100
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_long",
+          "t0": 300,
+          "t1": 750,
+          "us": 450
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_tail",
+          "t0": 750,
+          "t1": 800,
+          "us": 50
+        },
+        {
+          "ev": "isr_leave",
+          "seq": 0,
+          "level": "low",
+          "t": 800
+        }
+      ],
+      "replay_digest": "9001fff037a20c10035dd8e03290bead27e65da304ba4bd9089ec41b09aae2b5",
+      "services": [
+        {
+          "run_id": "res_clean",
+          "seq": 0,
+          "level": "low",
+          "arrival": 50,
+          "started": 200,
+          "finished": 800,
+          "state": "served",
+          "completed": true,
+          "duration_us": 600,
+          "continuous_segments": [
+            [
+              200,
+              800
+            ]
+          ],
+          "longest_continuous_us": 600,
+          "interruptions": [],
+          "service_key": "res_clean#0",
+          "fact_digest": "cf639c01fda0bead59a451115838a54536a2634538a37b050b7918a82feced88"
+        }
+      ]
+    }
+  ],
+  "slips": [
+    {
+      "slip_id": "SLIP-R1",
+      "category": "low",
+      "run_id": "res_clean",
+      "service": {
+        "seq": 0
+      }
+    },
+    {
+      "slip_id": "SLIP-R2",
+      "category": "low",
+      "run_id": "res_broken",
+      "service": {
+        "seq": 0
+      }
+    },
+    {
+      "slip_id": "SLIP-OD",
+      "category": "low",
+      "run_id": "on_duty_clean",
+      "service": {
+        "seq": 0
+      }
+    }
+  ],
+  "claim_resolution": [
+    {
+      "slip_id": "SLIP-R1",
+      "category": "low",
+      "run_id": "res_clean",
+      "receipt_id": null,
+      "selector": {
+        "seq": 0
+      },
+      "service_key": "res_clean#0",
+      "error": null
+    },
+    {
+      "slip_id": "SLIP-R2",
+      "category": "low",
+      "run_id": "res_broken",
+      "receipt_id": null,
+      "selector": {
+        "seq": 0
+      },
+      "service_key": "res_broken#0",
+      "error": null
+    },
+    {
+      "slip_id": "SLIP-OD",
+      "category": "low",
+      "run_id": "on_duty_clean",
+      "receipt_id": null,
+      "selector": {
+        "seq": 0
+      },
+      "service_key": "on_duty_clean#0",
+      "error": null
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "SAM-05e611253f81",
+      "category": "low",
+      "run_id": "on_duty_clean",
+      "registration_id": "REG-f33890e9aa09ad40",
+      "slip_ids": [
+        "SLIP-OD"
+      ],
+      "receipt_ids": [],
+      "claim_count": 1,
+      "reservation_id": null,
+      "service": {
+        "run_id": "on_duty_clean",
+        "seq": 0,
+        "level": "low",
+        "arrival": 50,
+        "started": 200,
+        "finished": 800,
+        "state": "served",
+        "completed": true,
+        "duration_us": 600,
+        "continuous_segments": [
+          [
+            200,
+            800
+          ]
+        ],
+        "longest_continuous_us": 600,
+        "interruptions": [],
+        "service_key": "on_duty_clean#0",
+        "fact_digest": "0abcf21d08dfa1ccb034096be9cf8faa0bbb9378a771b1096ece4ba4ed47b04b"
+      },
+      "qualification": {
+        "low": {
+          "legal": true,
+          "checks": {
+            "replay_executed": true,
+            "service_completed": true,
+            "registration_match": true,
+            "level_match": true,
+            "window_in_range": true,
+            "continuous_segment": true,
+            "uninterrupted": true,
+            "legal": true
+          },
+          "reasons": []
+        }
+      }
+    },
+    {
+      "sample_id": "SAM-22c8b46c8cba",
+      "category": "low",
+      "run_id": "res_broken",
+      "registration_id": "REG-f33890e9aa09ad40",
+      "slip_ids": [
+        "SLIP-R2"
+      ],
+      "receipt_ids": [],
+      "claim_count": 1,
+      "reservation_id": "RES-LOW-2",
+      "service": {
+        "run_id": "res_broken",
+        "seq": 0,
+        "level": "low",
+        "arrival": 50,
+        "started": 200,
+        "finished": 1000,
+        "state": "served",
+        "completed": true,
+        "duration_us": 800,
+        "continuous_segments": [
+          [
+            200,
+            300
+          ],
+          [
+            500,
+            1000
+          ]
+        ],
+        "longest_continuous_us": 500,
+        "interruptions": [
+          {
+            "level": "high",
+            "seq": 1,
+            "arrival": 300,
+            "started": 300,
+            "finished": 500,
+            "duration_us": 200,
+            "kind": "higher_priority"
+          }
+        ],
+        "service_key": "res_broken#0",
+        "fact_digest": "e9f1180d5e42377cdab7c62d102963d28eac6be89b5b846abe53e5426c22a1d1"
+      },
+      "qualification": {
+        "low": {
+          "legal": false,
+          "checks": {
+            "replay_executed": true,
+            "service_completed": true,
+            "registration_match": true,
+            "level_match": true,
+            "window_in_range": true,
+            "continuous_segment": false,
+            "uninterrupted": false,
+            "legal": false
+          },
+          "reasons": [
+            "CONTINUOUS_SEGMENT_TOO_SHORT:longest=500us<required=600us",
+            "SERVICE_INTERRUPTED:by=high"
+          ]
+        }
+      }
+    },
+    {
+      "sample_id": "SAM-44149fa7b6e1",
+      "category": "low",
+      "run_id": "res_clean",
+      "registration_id": "REG-f33890e9aa09ad40",
+      "slip_ids": [
+        "SLIP-R1"
+      ],
+      "receipt_ids": [],
+      "claim_count": 1,
+      "reservation_id": "RES-LOW-1",
+      "service": {
+        "run_id": "res_clean",
+        "seq": 0,
+        "level": "low",
+        "arrival": 50,
+        "started": 200,
+        "finished": 800,
+        "state": "served",
+        "completed": true,
+        "duration_us": 600,
+        "continuous_segments": [
+          [
+            200,
+            800
+          ]
+        ],
+        "longest_continuous_us": 600,
+        "interruptions": [],
+        "service_key": "res_clean#0",
+        "fact_digest": "cf639c01fda0bead59a451115838a54536a2634538a37b050b7918a82feced88"
+      },
+      "qualification": {
+        "low": {
+          "legal": true,
+          "checks": {
+            "replay_executed": true,
+            "service_completed": true,
+            "registration_match": true,
+            "level_match": true,
+            "window_in_range": true,
+            "continuous_segment": true,
+            "uninterrupted": true,
+            "legal": true
+          },
+          "reasons": []
+        }
+      }
+    }
+  ],
+  "duplicate_groups": [],
+  "reservations": [
+    {
+      "reservation_id": "RES-LOW-1",
+      "category": "low",
+      "run_id": "res_clean",
+      "service": {
+        "seq": 0
+      },
+      "planned_window": [
+        0,
+        900
+      ],
+      "non_transferable": true
+    },
+    {
+      "reservation_id": "RES-LOW-2",
+      "category": "low",
+      "run_id": "res_broken",
+      "service": {
+        "seq": 0
+      },
+      "planned_window": [
+        200,
+        1200
+      ],
+      "non_transferable": true,
+      "note": "被高级优先事项占用，预留失败且不得转给别人"
+    }
+  ],
+  "reservation_audit": [
+    {
+      "reservation_id": "RES-LOW-1",
+      "category": "low",
+      "non_transferable": true,
+      "run_id": "res_clean",
+      "planned_window": [
+        0,
+        900
+      ],
+      "service_key": "res_clean#0",
+      "fulfilled": true,
+      "sample_id": "SAM-44149fa7b6e1",
+      "reasons": [],
+      "note": "",
+      "checks": {
+        "replay_executed": true,
+        "service_completed": true,
+        "registration_match": true,
+        "level_match": true,
+        "window_in_range": true,
+        "continuous_segment": true,
+        "uninterrupted": true,
+        "legal": true
+      }
+    },
+    {
+      "reservation_id": "RES-LOW-2",
+      "category": "low",
+      "non_transferable": true,
+      "run_id": "res_broken",
+      "planned_window": [
+        200,
+        1200
+      ],
+      "service_key": "res_broken#0",
+      "fulfilled": false,
+      "sample_id": "SAM-22c8b46c8cba",
+      "reasons": [
+        "CONTINUOUS_SEGMENT_TOO_SHORT:longest=500us<required=600us",
+        "SERVICE_INTERRUPTED:by=high"
+      ],
+      "note": "被高级优先事项占用，预留失败且不得转给别人",
+      "checks": {
+        "replay_executed": true,
+        "service_completed": true,
+        "registration_match": true,
+        "level_match": true,
+        "window_in_range": true,
+        "continuous_segment": false,
+        "uninterrupted": false,
+        "legal": false
+      }
+    }
+  ],
+  "extensions": [],
+  "extension_audit": [],
+  "used_sample_registry": [
+    {
+      "registry_seq": 1,
+      "sample_id": "SAM-05e611253f81",
+      "category": "low",
+      "reservation_id": null,
+      "source_service_key": "on_duty_clean#0",
+      "run_id": "on_duty_clean",
+      "seq": 0,
+      "slip_ids": [
+        "SLIP-OD"
+      ],
+      "receipt_ids": [],
+      "registration_id": "REG-f33890e9aa09ad40",
+      "level": "low",
+      "arrival_us": 50,
+      "started_us": 200,
+      "finished_us": 800,
+      "duration_us": 600,
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "fact_digest": "0abcf21d08dfa1ccb034096be9cf8faa0bbb9378a771b1096ece4ba4ed47b04b"
+    },
+    {
+      "registry_seq": 2,
+      "sample_id": "SAM-44149fa7b6e1",
+      "category": "low",
+      "reservation_id": "RES-LOW-1",
+      "source_service_key": "res_clean#0",
+      "run_id": "res_clean",
+      "seq": 0,
+      "slip_ids": [
+        "SLIP-R1"
+      ],
+      "receipt_ids": [],
+      "registration_id": "REG-f33890e9aa09ad40",
+      "level": "low",
+      "arrival_us": 50,
+      "started_us": 200,
+      "finished_us": 800,
+      "duration_us": 600,
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "fact_digest": "cf639c01fda0bead59a451115838a54536a2634538a37b050b7918a82feced88"
+    }
+  ],
+  "verdict": {
+    "schema": "fwstack/drill-verdict/v1",
+    "verdict": "UNSEALED",
+    "unsealed": true,
+    "course_id": "SAMPLING-DRILL-01",
+    "segment_id": "SHIFT-20261201-B（预留占用·在岗补核）",
+    "registration_id": "REG-f33890e9aa09ad40",
+    "generated_at": "2026-12-01T22:18:46+00:00",
+    "reason_codes": [],
+    "finding_codes": [
+      "RESERVED_BEAT_LOST"
+    ],
+    "category_results": {
+      "low": {
+        "category": "low",
+        "required_level": "low",
+        "need": 2,
+        "min_continuous_us": 600,
+        "window": {
+          "start_us": 0,
+          "end_us": 1500
+        },
+        "legal_independent_samples": 2,
+        "candidate_samples": 3,
+        "selected_sample_ids": [
+          "SAM-05e611253f81",
+          "SAM-44149fa7b6e1"
+        ],
+        "selected_service_keys": [
+          "on_duty_clean#0",
+          "res_clean#0"
+        ],
+        "shortfall": 0,
+        "rejected": [
+          {
+            "sample_id": "SAM-22c8b46c8cba",
+            "service_key": "res_broken#0",
+            "slip_ids": [
+              "SLIP-R2"
+            ],
+            "reasons": [
+              "CONTINUOUS_SEGMENT_TOO_SHORT:longest=500us<required=600us",
+              "SERVICE_INTERRUPTED:by=high"
+            ]
+          }
+        ]
+      }
+    },
+    "blockers": [],
+    "findings": [
+      {
+        "code": "RESERVED_BEAT_LOST",
+        "category": "low",
+        "detail": "预留拍 RES-LOW-2（类 low）回放核对未兑现：CONTINUOUS_SEGMENT_TOO_SHORT:longest=500us<required=600us；SERVICE_INTERRUPTED:by=high；该拍不计数、不转类",
+        "reservation_id": "RES-LOW-2"
+      }
+    ],
+    "duplicate_groups": [],
+    "reservation_audit": [
+      {
+        "reservation_id": "RES-LOW-1",
+        "category": "low",
+        "non_transferable": true,
+        "run_id": "res_clean",
+        "planned_window": [
+          0,
+          900
+        ],
+        "service_key": "res_clean#0",
+        "fulfilled": true,
+        "sample_id": "SAM-44149fa7b6e1",
+        "reasons": [],
+        "note": "",
+        "checks": {
+          "replay_executed": true,
+          "service_completed": true,
+          "registration_match": true,
+          "level_match": true,
+          "window_in_range": true,
+          "continuous_segment": true,
+          "uninterrupted": true,
+          "legal": true
+        }
+      },
+      {
+        "reservation_id": "RES-LOW-2",
+        "category": "low",
+        "non_transferable": true,
+        "run_id": "res_broken",
+        "planned_window": [
+          200,
+          1200
+        ],
+        "service_key": "res_broken#0",
+        "fulfilled": false,
+        "sample_id": "SAM-22c8b46c8cba",
+        "reasons": [
+          "CONTINUOUS_SEGMENT_TOO_SHORT:longest=500us<required=600us",
+          "SERVICE_INTERRUPTED:by=high"
+        ],
+        "note": "被高级优先事项占用，预留失败且不得转给别人",
+        "checks": {
+          "replay_executed": true,
+          "service_completed": true,
+          "registration_match": true,
+          "level_match": true,
+          "window_in_range": true,
+          "continuous_segment": false,
+          "uninterrupted": false,
+          "legal": false
+        }
+      }
+    ],
+    "statement": "全部样本由 fwstack 离线解释器按交付配置重新回放核验；板未接触任何真实仪器。"
+  },
+  "statement": "封卷事实全部来自 fwstack 离线回放；板未接触任何真实仪器；同一长服务的多回执/重复签条不重复计数。",
+  "seal_digest": "05fff43d55201f31fc1f9284ed3cadf9edefccd73c5c809c15df4cd4000d6455"
+}

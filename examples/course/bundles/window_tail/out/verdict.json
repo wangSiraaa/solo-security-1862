@@ -1,0 +1,70 @@
+{
+  "schema": "fwstack/drill-verdict/v1",
+  "verdict": "REQUIREMENTS_NOT_FULFILLED",
+  "unsealed": false,
+  "course_id": "SAMPLING-DRILL-01",
+  "segment_id": "SHIFT-20261201-B（反例·窗口）",
+  "registration_id": "REG-f33890e9aa09ad40",
+  "generated_at": "2026-12-01T22:18:46+00:00",
+  "reason_codes": [
+    "REQUIREMENTS_NOT_FULFILLED"
+  ],
+  "finding_codes": [],
+  "category_results": {
+    "low": {
+      "category": "low",
+      "required_level": "low",
+      "need": 2,
+      "min_continuous_us": 600,
+      "window": {
+        "start_us": 0,
+        "end_us": 1300
+      },
+      "legal_independent_samples": 1,
+      "candidate_samples": 2,
+      "selected_sample_ids": [
+        "SAM-6043f3f7bce0"
+      ],
+      "selected_service_keys": [
+        "main_two_low#0"
+      ],
+      "shortfall": 1,
+      "rejected": [
+        {
+          "sample_id": "SAM-0aeee6deba02",
+          "service_key": "main_two_low#1",
+          "slip_ids": [
+            "SLIP-L2"
+          ],
+          "reasons": [
+            "WINDOW_OUT_OF_RANGE:finished=1400>end=1300"
+          ]
+        }
+      ]
+    }
+  },
+  "blockers": [
+    {
+      "code": "REQUIREMENTS_NOT_FULFILLED",
+      "category": "low",
+      "detail": "指定类 'low' 需 2 份独立合法样本，回放核验后仅 1 份",
+      "shortfall": 1,
+      "rejected": [
+        {
+          "sample_id": "SAM-0aeee6deba02",
+          "service_key": "main_two_low#1",
+          "slip_ids": [
+            "SLIP-L2"
+          ],
+          "reasons": [
+            "WINDOW_OUT_OF_RANGE:finished=1400>end=1300"
+          ]
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "duplicate_groups": [],
+  "reservation_audit": [],
+  "statement": "全部样本由 fwstack 离线解释器按交付配置重新回放核验；板未接触任何真实仪器。"
+}

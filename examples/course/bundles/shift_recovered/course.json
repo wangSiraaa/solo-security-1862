@@ -1,0 +1,80 @@
+{
+  "title": "登记更换后按新登记补跑两笔真实低级服务：解封",
+  "segment_id": "SHIFT-20261201-B（新登记补跑）",
+  "registration": {
+    "course_id": "SAMPLING-DRILL-01",
+    "segment_id": "SHIFT-20261201-B（本次带班段）",
+    "provided_by": "授课方·值班教师（给出带班段任务与板组件登记）",
+    "task_id": "low-service-basic",
+    "task_name": "低级采样完整服务认签（含front_desk_io登记）",
+    "board_name": "COURSE_NANO",
+    "board_components": [
+      "sim_mcu",
+      "sim_adc",
+      "sim_timer",
+      "front_desk_io"
+    ],
+    "config": "config/course_new.json",
+    "mode": "DRILL"
+  },
+  "requirements": {
+    "signed_by": "实验长·林岚",
+    "signed_at": "2026-12-01T08:30:00+08:00",
+    "signing_note": "本轮实际解封要求",
+    "window": {
+      "start_us": 0,
+      "end_us": 1500
+    },
+    "categories": [
+      {
+        "category": "low",
+        "need": 2,
+        "level": "low",
+        "min_continuous_us": 600,
+        "require_uninterrupted": true,
+        "forbid_interrupt_by": [
+          "high"
+        ],
+        "note": "两份低级样本：各有一段不少于600us且其间未被打断的完整低级服务"
+      }
+    ],
+    "used_sample_registry": [],
+    "signature": "SIG-276173819264277dfd32"
+  },
+  "runs": [
+    {
+      "run_id": "new_a",
+      "config": "config/course_new.json",
+      "events": "../../events/one_low.json",
+      "mode": "DRILL",
+      "authorization": "initial"
+    },
+    {
+      "run_id": "new_b",
+      "config": "config/course_new.json",
+      "events": "../../events/one_low.json",
+      "mode": "DRILL",
+      "authorization": "initial"
+    }
+  ],
+  "slips": [
+    {
+      "slip_id": "NEW-SLIP-1",
+      "category": "low",
+      "run_id": "new_a",
+      "service": {
+        "seq": 0
+      }
+    },
+    {
+      "slip_id": "NEW-SLIP-2",
+      "category": "low",
+      "run_id": "new_b",
+      "service": {
+        "seq": 0
+      }
+    }
+  ],
+  "schema": "fwstack/drill-course/v1",
+  "course_id": "SAMPLING-DRILL-01"
+}

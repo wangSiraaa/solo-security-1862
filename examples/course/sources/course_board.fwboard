@@ -1,0 +1,10 @@
+# 采样课程演练模拟板卡：RAM 充裕、响应窗口宽松，时间线以微秒计。
+# 板上没有任何真实仪器；所有“服务”都是离线解释器回放出来的模拟服务。
+board COURSE_NANO {
+    ram 1024 bytes;
+    reserve vectors     [960, 1024);
+    reserve course_reg  [896, 960);
+    period 20000 us;
+    deadline high 5000 us;
+    deadline low  5000 us;
+}

@@ -1,0 +1,418 @@
+{
+  "schema": "fwstack/drill-seal/v1",
+  "seal_id": "SEAL-c82763e6bfc886a4",
+  "sealed_at": "2026-12-01T22:18:46+00:00",
+  "course": {
+    "course_id": "SAMPLING-DRILL-01",
+    "title": "反例C：一份长服务重复导入为两张签条",
+    "segment_id": "SHIFT-20261201-B（反例·重复导入）"
+  },
+  "registration": {
+    "course_id": "SAMPLING-DRILL-01",
+    "segment_id": "SHIFT-20261201-B（本次带班段）",
+    "provided_by": "授课方·值班教师（给出带班段任务与板组件登记）",
+    "task_id": "low-service-basic",
+    "task_name": "低级采样完整服务认签",
+    "board_name": "COURSE_NANO",
+    "board_components": [
+      "sim_mcu",
+      "sim_adc",
+      "sim_timer"
+    ],
+    "mode": "DRILL",
+    "stack_model": "shared",
+    "program_fingerprint": "a24c77d4985e5f74",
+    "board_fingerprint": "00f3a9f52230cabb",
+    "config_path": "config/course.json",
+    "registration_id": "REG-f33890e9aa09ad40"
+  },
+  "requirements_effective": {
+    "signed_by": "实验长·林岚",
+    "signed_at": "2026-12-01T08:30:00+08:00",
+    "signing_note": "本轮实际解封要求",
+    "window": {
+      "start_us": 0,
+      "end_us": 1500
+    },
+    "categories": [
+      {
+        "category": "low",
+        "need": 2,
+        "level": "low",
+        "min_continuous_us": 600,
+        "require_uninterrupted": true,
+        "forbid_interrupt_by": [
+          "high"
+        ],
+        "window": {
+          "start_us": 0,
+          "end_us": 1500
+        },
+        "note": "两份低级样本：各有一段不少于600us且其间未被打断的完整低级服务"
+      }
+    ],
+    "used_sample_registry": []
+  },
+  "requirement_digest": "c907e52e16e36286",
+  "requirement_chain": [],
+  "integrity_problems": [],
+  "runs": [
+    {
+      "run_id": "long_one",
+      "config_ref": "config/course.json",
+      "events": [
+        {
+          "at": 50,
+          "level": "low"
+        }
+      ],
+      "mode": "DRILL",
+      "ok": true,
+      "finished_at": 800,
+      "peak_bytes": 48,
+      "capacity_bytes": 128,
+      "violations": [],
+      "records": [
+        {
+          "seq": 0,
+          "level": "low",
+          "arrival": 50,
+          "started": 200,
+          "finished": 800,
+          "latency": 150,
+          "response": 750,
+          "state": "served"
+        }
+      ],
+      "trace": [
+        {
+          "ev": "work",
+          "ctx": "fg",
+          "func": "drill_warm",
+          "t0": 0,
+          "t1": 200,
+          "us": 200
+        },
+        {
+          "ev": "isr_enter",
+          "seq": 0,
+          "level": "low",
+          "t": 200
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_head",
+          "t0": 200,
+          "t1": 300,
+          "us": 100
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_long",
+          "t0": 300,
+          "t1": 750,
+          "us": 450
+        },
+        {
+          "ev": "work",
+          "ctx": "low",
+          "func": "lo_tail",
+          "t0": 750,
+          "t1": 800,
+          "us": 50
+        },
+        {
+          "ev": "isr_leave",
+          "seq": 0,
+          "level": "low",
+          "t": 800
+        }
+      ],
+      "replay_digest": "56bf50b4a0fadda9718323960a56d5d592cf473e4fba2f24295d42cfb31e8778",
+      "services": [
+        {
+          "run_id": "long_one",
+          "seq": 0,
+          "level": "low",
+          "arrival": 50,
+          "started": 200,
+          "finished": 800,
+          "state": "served",
+          "completed": true,
+          "duration_us": 600,
+          "continuous_segments": [
+            [
+              200,
+              800
+            ]
+          ],
+          "longest_continuous_us": 600,
+          "interruptions": [],
+          "service_key": "long_one#0",
+          "fact_digest": "9095f9188f8709f43265eb24537f1dfd06ae53131b109e6e9c2715c4b290e8ed"
+        }
+      ]
+    }
+  ],
+  "slips": [
+    {
+      "slip_id": "SLIP-D1",
+      "category": "low",
+      "run_id": "long_one",
+      "service": {
+        "seq": 0
+      },
+      "receipts": [
+        {
+          "receipt_id": "RCV-LONG-1"
+        }
+      ]
+    },
+    {
+      "slip_id": "SLIP-D2",
+      "category": "low",
+      "run_id": "long_one",
+      "service": {
+        "seq": 0
+      },
+      "receipts": [
+        {
+          "receipt_id": "RCV-LONG-2"
+        }
+      ]
+    }
+  ],
+  "claim_resolution": [
+    {
+      "slip_id": "SLIP-D1",
+      "category": "low",
+      "run_id": "long_one",
+      "receipt_id": "RCV-LONG-1",
+      "selector": {
+        "seq": 0
+      },
+      "service_key": "long_one#0",
+      "error": null
+    },
+    {
+      "slip_id": "SLIP-D2",
+      "category": "low",
+      "run_id": "long_one",
+      "receipt_id": "RCV-LONG-2",
+      "selector": {
+        "seq": 0
+      },
+      "service_key": "long_one#0",
+      "error": null
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "SAM-1a50eab73977",
+      "category": "low",
+      "run_id": "long_one",
+      "registration_id": "REG-f33890e9aa09ad40",
+      "slip_ids": [
+        "SLIP-D1",
+        "SLIP-D2"
+      ],
+      "receipt_ids": [
+        "RCV-LONG-1",
+        "RCV-LONG-2"
+      ],
+      "claim_count": 2,
+      "reservation_id": null,
+      "service": {
+        "run_id": "long_one",
+        "seq": 0,
+        "level": "low",
+        "arrival": 50,
+        "started": 200,
+        "finished": 800,
+        "state": "served",
+        "completed": true,
+        "duration_us": 600,
+        "continuous_segments": [
+          [
+            200,
+            800
+          ]
+        ],
+        "longest_continuous_us": 600,
+        "interruptions": [],
+        "service_key": "long_one#0",
+        "fact_digest": "9095f9188f8709f43265eb24537f1dfd06ae53131b109e6e9c2715c4b290e8ed"
+      },
+      "qualification": {
+        "low": {
+          "legal": true,
+          "checks": {
+            "replay_executed": true,
+            "service_completed": true,
+            "registration_match": true,
+            "level_match": true,
+            "window_in_range": true,
+            "continuous_segment": true,
+            "uninterrupted": true,
+            "legal": true
+          },
+          "reasons": []
+        }
+      }
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "kind": "duplicate_slip_import",
+      "code": "DUPLICATE_SOURCE_SERVICE",
+      "sample_id": "SAM-1a50eab73977",
+      "service_key": "long_one#0",
+      "run_id": "long_one",
+      "seq": 0,
+      "slip_ids": [
+        "SLIP-D1",
+        "SLIP-D2"
+      ],
+      "detail": "同一次真实服务开始被重复导入为多张签条，只计一个来源样本"
+    },
+    {
+      "kind": "split_receipts_same_service",
+      "code": "DUPLICATE_SOURCE_SERVICE",
+      "sample_id": "SAM-1a50eab73977",
+      "service_key": "long_one#0",
+      "run_id": "long_one",
+      "seq": 0,
+      "receipt_ids": [
+        "RCV-LONG-1",
+        "RCV-LONG-2"
+      ],
+      "detail": "一次长服务分出的多个回执仍算同一来源样本"
+    }
+  ],
+  "reservations": [],
+  "reservation_audit": [],
+  "extensions": [],
+  "extension_audit": [],
+  "used_sample_registry": [
+    {
+      "registry_seq": 1,
+      "sample_id": "SAM-1a50eab73977",
+      "category": "low",
+      "reservation_id": null,
+      "source_service_key": "long_one#0",
+      "run_id": "long_one",
+      "seq": 0,
+      "slip_ids": [
+        "SLIP-D1",
+        "SLIP-D2"
+      ],
+      "receipt_ids": [
+        "RCV-LONG-1",
+        "RCV-LONG-2"
+      ],
+      "registration_id": "REG-f33890e9aa09ad40",
+      "level": "low",
+      "arrival_us": 50,
+      "started_us": 200,
+      "finished_us": 800,
+      "duration_us": 600,
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "fact_digest": "9095f9188f8709f43265eb24537f1dfd06ae53131b109e6e9c2715c4b290e8ed"
+    }
+  ],
+  "verdict": {
+    "schema": "fwstack/drill-verdict/v1",
+    "verdict": "REQUIREMENTS_NOT_FULFILLED",
+    "unsealed": false,
+    "course_id": "SAMPLING-DRILL-01",
+    "segment_id": "SHIFT-20261201-B（反例·重复导入）",
+    "registration_id": "REG-f33890e9aa09ad40",
+    "generated_at": "2026-12-01T22:18:46+00:00",
+    "reason_codes": [
+      "REQUIREMENTS_NOT_FULFILLED"
+    ],
+    "finding_codes": [
+      "DUPLICATE_SOURCE_SERVICE"
+    ],
+    "category_results": {
+      "low": {
+        "category": "low",
+        "required_level": "low",
+        "need": 2,
+        "min_continuous_us": 600,
+        "window": {
+          "start_us": 0,
+          "end_us": 1500
+        },
+        "legal_independent_samples": 1,
+        "candidate_samples": 1,
+        "selected_sample_ids": [
+          "SAM-1a50eab73977"
+        ],
+        "selected_service_keys": [
+          "long_one#0"
+        ],
+        "shortfall": 1,
+        "rejected": []
+      }
+    },
+    "blockers": [
+      {
+        "code": "REQUIREMENTS_NOT_FULFILLED",
+        "category": "low",
+        "detail": "指定类 'low' 需 2 份独立合法样本，回放核验后仅 1 份",
+        "shortfall": 1,
+        "rejected": []
+      }
+    ],
+    "findings": [
+      {
+        "code": "DUPLICATE_SOURCE_SERVICE",
+        "category": null,
+        "detail": "同一次真实服务开始被重复导入为多张签条，只计一个来源样本",
+        "service_key": "long_one#0"
+      },
+      {
+        "code": "DUPLICATE_SOURCE_SERVICE",
+        "category": null,
+        "detail": "一次长服务分出的多个回执仍算同一来源样本",
+        "service_key": "long_one#0"
+      }
+    ],
+    "duplicate_groups": [
+      {
+        "kind": "duplicate_slip_import",
+        "code": "DUPLICATE_SOURCE_SERVICE",
+        "sample_id": "SAM-1a50eab73977",
+        "service_key": "long_one#0",
+        "run_id": "long_one",
+        "seq": 0,
+        "slip_ids": [
+          "SLIP-D1",
+          "SLIP-D2"
+        ],
+        "detail": "同一次真实服务开始被重复导入为多张签条，只计一个来源样本"
+      },
+      {
+        "kind": "split_receipts_same_service",
+        "code": "DUPLICATE_SOURCE_SERVICE",
+        "sample_id": "SAM-1a50eab73977",
+        "service_key": "long_one#0",
+        "run_id": "long_one",
+        "seq": 0,
+        "receipt_ids": [
+          "RCV-LONG-1",
+          "RCV-LONG-2"
+        ],
+        "detail": "一次长服务分出的多个回执仍算同一来源样本"
+      }
+    ],
+    "reservation_audit": [],
+    "statement": "全部样本由 fwstack 离线解释器按交付配置重新回放核验；板未接触任何真实仪器。"
+  },
+  "statement": "封卷事实全部来自 fwstack 离线回放；板未接触任何真实仪器；同一长服务的多回执/重复签条不重复计数。",
+  "seal_digest": "b4d07dcde9dcab22c2ad7cd9c057afac758652c9a917b9d21a63841f08e5ca5e"
+}

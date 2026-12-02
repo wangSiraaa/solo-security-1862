@@ -1,0 +1,165 @@
+{
+  "schema": "fwstack/drill-receipt/v1",
+  "receipt_id": "RCPT-1350589f2f3b96aa",
+  "package_id": "PKG-SAMPLING-DRILL-01-857319d5",
+  "issued_at": "2026-12-01T22:18:46+00:00",
+  "course_id": "SAMPLING-DRILL-01",
+  "title": "评估课③：现场加指定类 high，本轮回放兑现",
+  "segment_id": "SHIFT-20261201-B（现场加类）",
+  "registration_id": "REG-f33890e9aa09ad40",
+  "seal_id": "SEAL-857319d529304eab",
+  "seal_digest": "bab6172a096e21d88c515c0353a9b03a5f0e555358aa26b5d38c022c32559d02",
+  "requirement_digest": "ea69ee3d60bcc95c",
+  "verdict": "unsealed",
+  "fulfillment": {
+    "low": {
+      "need": 2,
+      "legal_independent_samples": 2,
+      "selected_service_keys": [
+        "low_main#0",
+        "low_main#1"
+      ],
+      "selected_sample_ids": [
+        "SAM-b2e17f42ccb5",
+        "SAM-f2e7dcd8725f"
+      ]
+    },
+    "high": {
+      "need": 1,
+      "legal_independent_samples": 1,
+      "selected_service_keys": [
+        "high_main#0"
+      ],
+      "selected_sample_ids": [
+        "SAM-fe851059ebb5"
+      ]
+    }
+  },
+  "used_sample_registry": [
+    {
+      "registry_seq": 1,
+      "sample_id": "SAM-b2e17f42ccb5",
+      "category": "low",
+      "reservation_id": null,
+      "source_service_key": "low_main#0",
+      "run_id": "low_main",
+      "seq": 0,
+      "slip_ids": [
+        "SLIP-L1"
+      ],
+      "receipt_ids": [],
+      "registration_id": "REG-f33890e9aa09ad40",
+      "level": "low",
+      "arrival_us": 50,
+      "started_us": 200,
+      "finished_us": 800,
+      "duration_us": 600,
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "fact_digest": "c5738d6d069fe09e5ddbbc4d084d0e7e63df214694ebe2d81276897a6569f070"
+    },
+    {
+      "registry_seq": 2,
+      "sample_id": "SAM-f2e7dcd8725f",
+      "category": "low",
+      "reservation_id": null,
+      "source_service_key": "low_main#1",
+      "run_id": "low_main",
+      "seq": 1,
+      "slip_ids": [
+        "SLIP-L2"
+      ],
+      "receipt_ids": [],
+      "registration_id": "REG-f33890e9aa09ad40",
+      "level": "low",
+      "arrival_us": 250,
+      "started_us": 800,
+      "finished_us": 1400,
+      "duration_us": 600,
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "fact_digest": "e0e8d7bee68096ff836f7c65564d7701ac1fd3911af264161d25c847ec2cc093"
+    },
+    {
+      "registry_seq": 3,
+      "sample_id": "SAM-fe851059ebb5",
+      "category": "high",
+      "reservation_id": null,
+      "source_service_key": "high_main#0",
+      "run_id": "high_main",
+      "seq": 0,
+      "slip_ids": [
+        "SLIP-H1"
+      ],
+      "receipt_ids": [],
+      "registration_id": "REG-f33890e9aa09ad40",
+      "level": "high",
+      "arrival_us": 50,
+      "started_us": 200,
+      "finished_us": 400,
+      "duration_us": 200,
+      "longest_continuous_us": 200,
+      "interruptions": [],
+      "fact_digest": "106130d2ff1bf043c6a8f4cc1ce1981fe7e2949f39ae70059dc3ba94dbee2b29"
+    }
+  ],
+  "proof": {
+    "digest_algorithm": "sha256",
+    "sealed_roll_file": "sealed_roll.json",
+    "sealed_roll_digest": "bab6172a096e21d88c515c0353a9b03a5f0e555358aa26b5d38c022c32559d02",
+    "bundle_manifest": "../course.json",
+    "evidence": [
+      {
+        "run_id": "high_main",
+        "evidence_file": "evidence/high_main.replay.json",
+        "evidence_digest": "252543e5775fd37fdaaa71edd654c60e05ac6c1e923d2bce48e9e056885c462c",
+        "config": "config/course.json",
+        "events": "../../events/one_high.json"
+      },
+      {
+        "run_id": "low_main",
+        "evidence_file": "evidence/low_main.replay.json",
+        "evidence_digest": "442f20f2637d47bb5c32504e95124e99230d797c6897da32cb773da85b3ccb5f",
+        "config": "config/course.json",
+        "events": "../../events/two_low.json"
+      }
+    ],
+    "recheck": "python3 -m fwstack.drill verify-receipt receipt.json"
+  },
+  "package_files": [
+    {
+      "path": "../course.json",
+      "sha256": "33ecd8d08bb42df6cea8e0b99474faf16a20766545b921d1851f702eee6e0e37"
+    },
+    {
+      "path": "sealed_roll.json",
+      "sha256": "2e56d77ee41f8f2dc6549aa30961bc90161c464bf0196a24487cf1873447a1db"
+    },
+    {
+      "path": "verdict.json",
+      "sha256": "9042ce09687a5790d39c2d41df84202d39e9050406c60f2f89f19bdcc9d9d939"
+    },
+    {
+      "path": "evidence/low_main.replay.json",
+      "sha256": "a4856642397d1989f327d9fe2117f5bf6dcf8afbc76ec055ef3fd08c1dc90c20"
+    },
+    {
+      "path": "evidence/high_main.replay.json",
+      "sha256": "6f49e245a5b79d7f0c1f1eed0c4076817db9631019910387cb0c2a2c31f4a4f0"
+    },
+    {
+      "path": "../config/course.json",
+      "sha256": "1d992e80e93311a8f7484a2199d829e2f716cd7abfc2e1902e9261b03f6ba4bb"
+    },
+    {
+      "path": "../../../events/two_low.json",
+      "sha256": "60a15ff952973cd6118ce4b68fb27d61eb7f3febb43f69b7479567df9ee1eabd"
+    },
+    {
+      "path": "../../../events/one_high.json",
+      "sha256": "6b57d545f59af9edb9b49b4a80461b308d4cb18d37a8e9c89e9bd23675cb82e3"
+    }
+  ],
+  "statement": "本回单证明的全部样本均由离线回放按交付配置复现；板未接触任何真实仪器；相同证明可由 verify-receipt 从本回单重算查到。",
+  "receipt_digest": "662a4e6929ac3306e9687c6bebf9d7eb90d9bb066d8cf40f3734794e15e9bb55"
+}

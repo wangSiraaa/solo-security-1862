@@ -144,6 +144,12 @@ def _cmd_check(args) -> int:
     return 0
 
 
+def _cmd_drill(args) -> int:
+    # 采样课程演练封卷/解封链有自己的子命令解析器（fwstack.drill.main）。
+    from .drill import main as drill_main
+    return drill_main(args.drill_args or [])
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="fwstack",
@@ -176,6 +182,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("config")
     p.add_argument("--base-dir", default=".")
     p.set_defaults(func=_cmd_check)
+
+    p = sub.add_parser("drill", help="采样课程演练封卷/解封（离线回放取证、发包回单）")
+    p.add_argument("drill_args", nargs=argparse.REMAINDER,
+                  help="传递给 fwstack.drill 的参数，如 run <bundle> 或 verify-receipt <receipt>")
+    p.set_defaults(func=_cmd_drill)
 
     args = parser.parse_args(argv)
     return args.func(args)

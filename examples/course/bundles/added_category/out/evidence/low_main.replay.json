@@ -1,0 +1,169 @@
+{
+  "run_id": "low_main",
+  "config_ref": "config/course.json",
+  "events": [
+    {
+      "at": 50,
+      "level": "low"
+    },
+    {
+      "at": 250,
+      "level": "low"
+    }
+  ],
+  "mode": "DRILL",
+  "ok": true,
+  "finished_at": 1400,
+  "peak_bytes": 48,
+  "capacity_bytes": 128,
+  "violations": [],
+  "records": [
+    {
+      "seq": 0,
+      "level": "low",
+      "arrival": 50,
+      "started": 200,
+      "finished": 800,
+      "latency": 150,
+      "response": 750,
+      "state": "served"
+    },
+    {
+      "seq": 1,
+      "level": "low",
+      "arrival": 250,
+      "started": 800,
+      "finished": 1400,
+      "latency": 550,
+      "response": 1150,
+      "state": "served"
+    }
+  ],
+  "trace": [
+    {
+      "ev": "work",
+      "ctx": "fg",
+      "func": "drill_warm",
+      "t0": 0,
+      "t1": 200,
+      "us": 200
+    },
+    {
+      "ev": "isr_enter",
+      "seq": 0,
+      "level": "low",
+      "t": 200
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_head",
+      "t0": 200,
+      "t1": 300,
+      "us": 100
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_long",
+      "t0": 300,
+      "t1": 750,
+      "us": 450
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_tail",
+      "t0": 750,
+      "t1": 800,
+      "us": 50
+    },
+    {
+      "ev": "isr_leave",
+      "seq": 0,
+      "level": "low",
+      "t": 800
+    },
+    {
+      "ev": "isr_enter",
+      "seq": 1,
+      "level": "low",
+      "t": 800
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_head",
+      "t0": 800,
+      "t1": 900,
+      "us": 100
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_long",
+      "t0": 900,
+      "t1": 1350,
+      "us": 450
+    },
+    {
+      "ev": "work",
+      "ctx": "low",
+      "func": "lo_tail",
+      "t0": 1350,
+      "t1": 1400,
+      "us": 50
+    },
+    {
+      "ev": "isr_leave",
+      "seq": 1,
+      "level": "low",
+      "t": 1400
+    }
+  ],
+  "replay_digest": "442f20f2637d47bb5c32504e95124e99230d797c6897da32cb773da85b3ccb5f",
+  "services": [
+    {
+      "run_id": "low_main",
+      "seq": 0,
+      "level": "low",
+      "arrival": 50,
+      "started": 200,
+      "finished": 800,
+      "state": "served",
+      "completed": true,
+      "duration_us": 600,
+      "continuous_segments": [
+        [
+          200,
+          800
+        ]
+      ],
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "service_key": "low_main#0",
+      "fact_digest": "c5738d6d069fe09e5ddbbc4d084d0e7e63df214694ebe2d81276897a6569f070"
+    },
+    {
+      "run_id": "low_main",
+      "seq": 1,
+      "level": "low",
+      "arrival": 250,
+      "started": 800,
+      "finished": 1400,
+      "state": "served",
+      "completed": true,
+      "duration_us": 600,
+      "continuous_segments": [
+        [
+          800,
+          1400
+        ]
+      ],
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "service_key": "low_main#1",
+      "fact_digest": "e0e8d7bee68096ff836f7c65564d7701ac1fd3911af264161d25c847ec2cc093"
+    }
+  ]
+}

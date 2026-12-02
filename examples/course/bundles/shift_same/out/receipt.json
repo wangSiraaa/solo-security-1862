@@ -1,0 +1,129 @@
+{
+  "schema": "fwstack/drill-receipt/v1",
+  "receipt_id": "RCPT-f27ef6ef0005bf6d",
+  "package_id": "PKG-SAMPLING-DRILL-01-f4486628",
+  "issued_at": "2026-12-01T22:18:46+00:00",
+  "course_id": "SAMPLING-DRILL-01",
+  "title": "换前台班·同一登记：旧两张已验证样本仍可解封",
+  "segment_id": "SHIFT-20261201-B（新前台班）",
+  "registration_id": "REG-f33890e9aa09ad40",
+  "seal_id": "SEAL-f4486628b5eab0bf",
+  "seal_digest": "5cd39cd02842179ab9154894e24c5151721d19c2e60f353dda092f31cdf0f88a",
+  "requirement_digest": "92855336d71f6f21",
+  "verdict": "unsealed",
+  "fulfillment": {
+    "low": {
+      "need": 2,
+      "legal_independent_samples": 2,
+      "selected_service_keys": [
+        "old_a#0",
+        "old_b#0"
+      ],
+      "selected_sample_ids": [
+        "SAM-fac65acedf75",
+        "SAM-878c091da078"
+      ]
+    }
+  },
+  "used_sample_registry": [
+    {
+      "registry_seq": 1,
+      "sample_id": "SAM-fac65acedf75",
+      "category": "low",
+      "reservation_id": null,
+      "source_service_key": "old_a#0",
+      "run_id": "old_a",
+      "seq": 0,
+      "slip_ids": [
+        "OLD-SLIP-1"
+      ],
+      "receipt_ids": [],
+      "registration_id": "REG-f33890e9aa09ad40",
+      "level": "low",
+      "arrival_us": 50,
+      "started_us": 200,
+      "finished_us": 800,
+      "duration_us": 600,
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "fact_digest": "de624d3fdb2ce3aa17ac939a88de98ff12fe5eec56f3eeb4d2156d867c1c5258"
+    },
+    {
+      "registry_seq": 2,
+      "sample_id": "SAM-878c091da078",
+      "category": "low",
+      "reservation_id": null,
+      "source_service_key": "old_b#0",
+      "run_id": "old_b",
+      "seq": 0,
+      "slip_ids": [
+        "OLD-SLIP-2"
+      ],
+      "receipt_ids": [],
+      "registration_id": "REG-f33890e9aa09ad40",
+      "level": "low",
+      "arrival_us": 50,
+      "started_us": 200,
+      "finished_us": 800,
+      "duration_us": 600,
+      "longest_continuous_us": 600,
+      "interruptions": [],
+      "fact_digest": "e3a7d0b0b16238806723fee5672111de2484f7335b05dc6a30503fbfd7194575"
+    }
+  ],
+  "proof": {
+    "digest_algorithm": "sha256",
+    "sealed_roll_file": "sealed_roll.json",
+    "sealed_roll_digest": "5cd39cd02842179ab9154894e24c5151721d19c2e60f353dda092f31cdf0f88a",
+    "bundle_manifest": "../course.json",
+    "evidence": [
+      {
+        "run_id": "old_a",
+        "evidence_file": "evidence/old_a.replay.json",
+        "evidence_digest": "24ad72376f6ea9304500d66c57d4d80a3145899e59f632e0d8f830e33d27f57c",
+        "config": "config/course_old.json",
+        "events": "../../events/one_low.json"
+      },
+      {
+        "run_id": "old_b",
+        "evidence_file": "evidence/old_b.replay.json",
+        "evidence_digest": "c287b195aa770a7ad6aa96d58d184902d0fe17c4110afe09f91096541d7432a4",
+        "config": "config/course_old.json",
+        "events": "../../events/one_low.json"
+      }
+    ],
+    "recheck": "python3 -m fwstack.drill verify-receipt receipt.json"
+  },
+  "package_files": [
+    {
+      "path": "../course.json",
+      "sha256": "084db11e36101e7d39d67251bced10f8c08113cc2b91135cead6f4f34a2fbab9"
+    },
+    {
+      "path": "sealed_roll.json",
+      "sha256": "683efd027e990f16c7453814282d4fe34029c5008e7aa7dac9f8491dcd2df2c4"
+    },
+    {
+      "path": "verdict.json",
+      "sha256": "8906e12fa5e82cee13f7819019481ecbcd150435c11672166249efb0137ee990"
+    },
+    {
+      "path": "evidence/old_a.replay.json",
+      "sha256": "2e11914c04fba43e3e6b5b6553854f85dd0d765412be5ee65ad220c3ff6f5282"
+    },
+    {
+      "path": "evidence/old_b.replay.json",
+      "sha256": "e97192cd2b1696250ee4596065cabef8d95294308a8717a6769687b8252d3853"
+    },
+    {
+      "path": "../config/course_old.json",
+      "sha256": "1d992e80e93311a8f7484a2199d829e2f716cd7abfc2e1902e9261b03f6ba4bb"
+    },
+    {
+      "path": "../../../events/one_low.json",
+      "sha256": "e4b806f116ed325ae5e6fcb95edd2276a03de9851cfcd4b322f5c2d93184cad3"
+    }
+  ],
+  "statement": "本回单证明的全部样本均由离线回放按交付配置复现；板未接触任何真实仪器；相同证明可由 verify-receipt 从本回单重算查到。",
+  "receipt_digest": "54277b0d87482b6a2f7990f8cdb13591bb1613e698bbbb970c048f8627099896"
+}

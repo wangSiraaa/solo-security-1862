@@ -1,0 +1,43 @@
+{
+  "schema": "fwstack/drill-teaching-package/v1",
+  "package_id": "PKG-SAMPLING-DRILL-01-8d9bfc7f",
+  "receipt_id": "RCPT-82131ca2284ac902",
+  "issued_at": "2026-12-01T22:18:46+00:00",
+  "course_id": "SAMPLING-DRILL-01",
+  "segment_id": "SHIFT-20261201-B（新登记补跑）",
+  "seal_id": "SEAL-8d9bfc7f263bdfa2",
+  "receipt": "receipt.json",
+  "sealed_roll": "sealed_roll.json",
+  "verdict": "verdict.json",
+  "materials": [
+    {
+      "path": "../course.json",
+      "sha256": "2dc0f80c1a6f84f3e9790fc01af35c60cb853dcb885eb40f036f28013cec74f4"
+    },
+    {
+      "path": "sealed_roll.json",
+      "sha256": "d211f27d954fa08339429f3d6632ad5152154c1ef2d98217e92bb699f2570038"
+    },
+    {
+      "path": "verdict.json",
+      "sha256": "0da5d919ea476ebf288ea9a39b1b677609f543cd8860c025346f69ae9ab7c43a"
+    },
+    {
+      "path": "evidence/new_a.replay.json",
+      "sha256": "6b85927f4c6fc623c620a8b71e4d70b5e432f15e0e02abbd4387101f2f2d7a4c"
+    },
+    {
+      "path": "evidence/new_b.replay.json",
+      "sha256": "a86feea604c4ecf8cd7efe5cba2a3358fa30beed8d50bd63394087386a54a6b5"
+    },
+    {
+      "path": "../config/course_new.json",
+      "sha256": "683e86ae6ce7dcfa65d2054a3e0bf8d67beddc2b255ba128efa94f01cd9347aa"
+    },
+    {
+      "path": "../../../events/one_low.json",
+      "sha256": "e4b806f116ed325ae5e6fcb95edd2276a03de9851cfcd4b322f5c2d93184cad3"
+    }
+  ],
+  "usage": "python3 -m fwstack.drill verify-receipt receipt.json"
+}

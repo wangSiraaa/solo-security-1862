@@ -1,0 +1,66 @@
+{
+  "schema": "fwstack/drill-verdict/v1",
+  "verdict": "REQUIREMENTS_NOT_FULFILLED",
+  "unsealed": false,
+  "course_id": "SAMPLING-DRILL-01",
+  "segment_id": "SHIFT-20261201-B（加类无样本）",
+  "registration_id": "REG-f33890e9aa09ad40",
+  "generated_at": "2026-12-01T22:18:46+00:00",
+  "reason_codes": [
+    "REQUIREMENTS_NOT_FULFILLED"
+  ],
+  "finding_codes": [],
+  "category_results": {
+    "low": {
+      "category": "low",
+      "required_level": "low",
+      "need": 2,
+      "min_continuous_us": 600,
+      "window": {
+        "start_us": 0,
+        "end_us": 1500
+      },
+      "legal_independent_samples": 2,
+      "candidate_samples": 2,
+      "selected_sample_ids": [
+        "SAM-b2e17f42ccb5",
+        "SAM-f2e7dcd8725f"
+      ],
+      "selected_service_keys": [
+        "low_main#0",
+        "low_main#1"
+      ],
+      "shortfall": 0,
+      "rejected": []
+    },
+    "high": {
+      "category": "high",
+      "required_level": "high",
+      "need": 1,
+      "min_continuous_us": 100,
+      "window": {
+        "start_us": 0,
+        "end_us": 1500
+      },
+      "legal_independent_samples": 0,
+      "candidate_samples": 0,
+      "selected_sample_ids": [],
+      "selected_service_keys": [],
+      "shortfall": 1,
+      "rejected": []
+    }
+  },
+  "blockers": [
+    {
+      "code": "REQUIREMENTS_NOT_FULFILLED",
+      "category": "high",
+      "detail": "指定类 'high' 需 1 份独立合法样本，回放核验后仅 0 份",
+      "shortfall": 1,
+      "rejected": []
+    }
+  ],
+  "findings": [],
+  "duplicate_groups": [],
+  "reservation_audit": [],
+  "statement": "全部样本由 fwstack 离线解释器按交付配置重新回放核验；板未接触任何真实仪器。"
+}
